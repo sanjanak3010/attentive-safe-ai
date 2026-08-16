@@ -18,7 +18,7 @@ export const Route = createFileRoute("/profile")({
       },
     ],
   }),
-  component: ProfileScreen;
+  component: ProfileScreen,
 });
 
 function ProfileScreen() {
