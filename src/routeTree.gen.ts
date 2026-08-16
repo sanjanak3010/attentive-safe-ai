@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ElderlyRouteImport } from './routes/elderly'
+import { Route as PregnancyRouteImport } from './routes/pregnancy'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ElderlyRoute = ElderlyRouteImport.update({
+  id: '/elderly',
+  path: '/elderly',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PregnancyRoute = PregnancyRouteImport.update({
+  id: '/pregnancy',
+  path: '/pregnancy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/elderly': typeof ElderlyRoute
+  '/pregnancy': typeof PregnancyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/elderly': typeof ElderlyRoute
+  '/pregnancy': typeof PregnancyRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/elderly': typeof ElderlyRoute
+  '/pregnancy': typeof PregnancyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/elderly' | '/pregnancy'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/elderly' | '/pregnancy'
+  id: '__root__' | '/' | '/elderly' | '/pregnancy'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ElderlyRoute: typeof ElderlyRoute
+  PregnancyRoute: typeof PregnancyRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/elderly': {
+      id: '/elderly'
+      path: '/elderly'
+      fullPath: '/elderly'
+      preLoaderRoute: typeof ElderlyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pregnancy': {
+      id: '/pregnancy'
+      path: '/pregnancy'
+      fullPath: '/pregnancy'
+      preLoaderRoute: typeof PregnancyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ElderlyRoute: ElderlyRoute,
+  PregnancyRoute: PregnancyRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
