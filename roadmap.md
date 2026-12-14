@@ -1,0 +1,2 @@
+- [ ] Add email sign-up/login with saved user profiles and wire each account to its own dashboard data.
+- [ ] Add a shared dashboard overview and navigation entry.
